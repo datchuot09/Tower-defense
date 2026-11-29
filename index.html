@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Linh Thú Thủ Thành</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Phudu:wght@500;700;900&family=Be+Vietnam+Pro:wght@400;600;700&display=swap"
+    />
+  </head>
+  <body>
+<div id="app">
+ <div id="home">
+  <div class="hero">
+    <canvas id="homeCv"></canvas>
+    <div class="hero-shade"></div>
+    <button class="snd-btn hsnd" aria-label="Âm thanh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M19 7a7 7 0 0 1 0 10"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg><span>Âm thanh</span></button>
+    <div class="hero-in">
+      <div class="brand">
+        <span class="eyebrow"><i></i>Thủ thành · Ghép tiến hóa</span>
+        <h1 class="logo"><span class="l1">Linh Thú</span><span class="l2">Thủ Thành</span></h1>
+        <p class="tag">Triệu hồi nhân vật, ghép ba con để tiến hóa, nhặt trang bị từ yêu ma và giữ đền đến cùng.</p>
+        <div class="gems"><span class="gem" style="--g:#c9ced6">R</span><span class="gem" style="--g:#3ad6a0">SR</span><span class="gem" style="--g:#b26bff">SSR</span><span class="gem ur">UR</span></div>
+      </div>
+      <nav class="mnav">
+        <button class="mbtn primary" id="hPlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><span>Chơi</span></button>
+        <button class="mbtn" id="hRestart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><span>Chơi lại</span><em>Chơi lại màn cũ hoặc từ đầu</em></button>
+        <div class="confirm" id="restartBox" hidden><p id="restartText"></p><div class="row"><button class="btn sm" id="rLevel">Màn 1</button><button class="btn sm ghost" id="rReset">Từ màn 1</button><button class="btn sm ghost" id="rCancel">Hủy</button></div></div>
+        <button class="mbtn" data-panel="levels" id="hLevels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M15 17.5l2 2 4-4"/></svg><span>Chọn màn</span><em>Chơi lại bất kỳ màn đã mở</em></button>
+        <button class="mbtn" data-panel="book" id="hBook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h4"/></svg><span>Sổ tay</span><em>Nhân vật, yêu ma, trang bị</em></button>
+        <button class="mbtn" data-panel="how" id="hHow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4M12 17h.01"/></svg><span>Cách chơi</span><em>Đặt nhân vật, tiến hóa, trang bị</em></button>
+      </nav>
+    </div>
+    <aside class="sheet" id="sheet" hidden>
+      <header class="sheet-h"><h2 id="sheetTitle">Sổ tay</h2><button class="xbtn" id="sheetClose" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <div class="sheet-b">
+        <section class="panel" id="p-book" hidden><div class="btabs" role="tablist"><button class="btab on" data-bt="b-beasts" role="tab">Nhân vật <span id="bookOwned"></span></button><button class="btab" data-bt="b-items" role="tab">Trang bị</button><button class="btab" data-bt="b-enemies" role="tab">Yêu ma</button></div><div class="bpane" id="b-beasts"><div class="book" id="bookBeasts"></div></div><div class="bpane" id="b-items" hidden><div class="items-book" id="bookItems"></div></div><div class="bpane" id="b-enemies" hidden><div id="bookEnemies" class="panel"></div></div></section>
+        <section class="panel" id="p-levels" hidden><p class="lv-note" id="lvNote"></p><div id="lvGrid"></div></section>
+        <section class="panel" id="p-how" hidden>
+          <div class="legend">
+            <span class="chip"><i style="background:#c9ced6"></i>R <span class="st">★</span></span><span class="arrow">×3 →</span>
+            <span class="chip"><i style="background:#3ad6a0"></i>SR <span class="st">★★</span></span><span class="arrow">×3 →</span>
+            <span class="chip"><i style="background:#b26bff"></i>SSR <span class="st">★★★★</span></span><span class="arrow">×3 →</span>
+            <span class="chip"><i style="background:conic-gradient(#ffd23f,#ff6b6b,#6bd5ff,#b26bff,#ffd23f)"></i>UR <span class="st">★★★★★</span></span>
+          </div>
+          <div class="how">
+            <div><b>Đầu màn</b>Xem trước yêu ma sẽ xuất hiện và chọn nhân vật mang vào trận. Mỗi màn mới tặng một nhân vật mới.</div>
+            <div><b>Đặt nhân vật</b>Chọn thẻ rồi bấm ô trống. Chạm quả cầu xanh để nhặt Linh Khí.</div>
+            <div><b>Tiến hóa</b>Nhân vật có mũi tên nhấp nháy là đã đủ 3 con cùng loại cùng bậc. Bấm vào con muốn giữ, bấm Chọn 2 con để ghép (phím G), rồi tự chọn 2 con sẽ nhập vào. Mỗi lần tiến hóa ngoại hình sẽ thay đổi.</div>
+            <div><b>Trang bị</b>Yêu ma bị hạ có thể rơi đồ. Bấm nút Trang bị để mở túi, chọn 1 món rồi bấm vào nhân vật (tối đa 3 ô). Chọn 2 món thường để ghép thành 1 món ★: chỉ số cộng dồn, hiệu ứng mới.</div>
+            <div><b>Bùa Hộ Mệnh</b>Mỗi hàng có 1 lá bùa quét sạch hàng một lần. Yêu ma lọt vào lần hai là thua.</div>
+            <div><b>Phím tắt</b>1–8 chọn nhân vật · G tiến hóa · E túi đồ · S thu hồi · Space tạm dừng · Esc hủy chọn.</div>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+ </div>
+
+ <div id="game" hidden>
+  <div class="hud">
+    <div class="energy" id="energyBox"><canvas id="orbIcon" width="80" height="80"></canvas><div><small>Linh Khí</small><b id="energy">150</b></div></div>
+    <div class="cards" id="cards"></div>
+    <div class="tools">
+      <button class="tool" id="tBag" title="Túi trang bị (phím E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Trang bị<span class="badge" id="bagBadge" hidden>0</span></button>
+      <button class="tool" id="tShovel" title="Thu hồi nhân vật (phím S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4l6 6-3 3-6-6zM11 7L4 14v6h6l7-7"/></svg>Thu hồi</button>
+      <button class="tool snd-btn" id="tSound" title="Âm thanh (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M19 7a7 7 0 0 1 0 10"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg><span>Âm thanh</span></button>
+      <button class="tool" id="tFull" title="Toàn màn hình (phím F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Toàn màn</button>
+      <button class="tool" id="tMenu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="lvchip"><span class="dot"></span><b id="lvlInfo">Màn 1</b><small id="lvSub"></small></div>
+    <div class="bag" id="bag" hidden>
+      <div class="bag-h"><b>Túi trang bị</b><span id="bagCount">0/12</span><button class="xbtn" id="bagClose" aria-label="Đóng túi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="bag-tip">✋ Giữ và kéo món đồ, thả vào nhân vật để trang bị</div>
+      <div class="bag-grid" id="bagGrid"></div>
+      <div class="bag-info" id="bagInfo"></div>
+      <div class="row" id="bagAct"><button class="btn sm" id="bagMerge" hidden>Ghép trang bị</button><button class="btn sm ghost" id="bagClear" hidden>Bỏ chọn</button></div>
+    </div>
+    <div class="overlay" id="unlock" hidden>
+      <div class="unlock-in">
+        <span class="eyebrow"><i></i>Nhận được nhân vật mới</span>
+        <canvas id="unlockCv" width="880" height="520"></canvas>
+        <h2 id="unlockName"></h2>
+        <p class="meta" id="unlockRole"></p>
+        <p class="ov-sub" id="unlockDesc"></p>
+        <button class="btn" id="unlockOk">Nhận nhân vật</button>
+      </div>
+    </div>
+    <div class="overlay prep" id="prep" hidden>
+      <div class="prep-in">
+        <div class="prep-head"><div><span class="eb" id="prepWorld"></span><h2 id="prepTitle"></h2></div><button class="btn" id="prepGo">Vào trận</button></div>
+        <h3 class="sub">Yêu ma có thể xuất hiện</h3>
+        <div class="elist" id="prepEnemies"></div>
+        <h3 class="sub">Đội hình <span id="prepCount"></span></h3>
+        <div class="deck" id="prepDeck"></div>
+        <div class="pick" id="prepPick"></div>
+      </div>
+    </div>
+    <div class="overlay" id="pauseOv" hidden>
+      <div class="ov-inner" style="align-items:center;text-align:center;max-width:440px">
+        <h2 class="ov-title">Tạm dừng</h2>
+        <p class="ov-sub" id="pauseSub"></p>
+        <div class="row" style="justify-content:center">
+          <button class="btn" id="pResume">Tiếp tục</button>
+          <button class="btn ghost" id="pRestart">Chơi lại</button>
+          <button class="btn ghost" id="pHome">Menu chính</button>
+        </div>
+      </div>
+    </div>
+    <div class="overlay" id="msg" hidden>
+      <div class="ov-inner" style="align-items:center;text-align:center">
+        <h2 class="ov-title" id="msgTitle">Thắng!</h2>
+        <p class="ov-sub" id="msgSub"></p>
+        <div class="row" style="justify-content:center">
+          <button class="btn" id="msgMain">Màn tiếp</button>
+          <button class="btn ghost" id="msgAlt">Menu chính</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottombar">
+  <div class="keys"><span><kbd>1</kbd>–<kbd>8</kbd> chọn</span><span><kbd>G</kbd> ghép</span><span><kbd>E</kbd> túi đồ</span><span><kbd>S</kbd> thu hồi</span><span><kbd>Space</kbd> dừng</span><span><kbd>Esc</kbd> hủy</span><span>Kéo đồ thả vào nhân vật để trang bị</span></div>
+  <div class="wavebar">
+    <div class="wb-label"><small id="wbWorld">Tiên Cảnh</small><b id="wbLvl">1-1</b></div>
+    <div class="wb-track"><div class="wb-in"><div class="wb-fill" id="wbFill"></div></div><div class="wb-marks" id="wbMarks"></div><div class="wb-head" id="wbHead"></div></div>
+    <span class="wb-count" id="wbCount">0/0</span>
+    <div class="wb-btns">
+      <button class="wbb" id="bPause" title="Tạm dừng (Space)" aria-label="Tạm dừng"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <button class="wbb wide" id="bSpeed" title="Tua nhanh" aria-label="Tua nhanh"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6l8 6-8 6zM12 6l8 6-8 6z"/></svg><span id="bSpeedTxt">x1</span></button>
+    </div>
+  </div>
+  </div>
+
+
+ </div>
+</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
